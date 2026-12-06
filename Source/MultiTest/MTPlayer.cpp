@@ -9,6 +9,7 @@
 
 #include "EnhancedInputSubsystems.h"
 #include "EnhancedInputComponent.h"
+#include "MTPlayerController.h"
 
 
 // Sets default values
@@ -41,6 +42,13 @@ void AMTPlayer::BeginPlay()
 	Super::BeginPlay();
 	
 	Position = GetActorLocation();
+	// TODO: make this able to support split screen
+	LocalController = Cast<AMTPlayerController>(GetWorld()->GetFirstLocalPlayerFromController());
+	
+	if (LocalController != nullptr)
+	{
+		LocalController->AttachPlayer(this);
+	}
 }
 
 void AMTPlayer::Move(const FInputActionValue& Value)

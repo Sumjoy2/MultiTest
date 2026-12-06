@@ -6,6 +6,7 @@
 #include "GameFramework/Actor.h"
 #include "MTPlayer.generated.h"
 
+class AMTPlayerController;
 struct FInputActionValue;
 class UCapsuleComponent;
 class UStaticMeshComponent;
@@ -33,7 +34,7 @@ protected:
 protected:
 	// Default input mapping context
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = Input, meta = (AllowPrivateAccess = true))
-	TSoftObjectPtr<UInputMappingContext> DefaultPlayerMapping;
+	TObjectPtr<UInputMappingContext> DefaultPlayerMapping;
 	
 	// Horizontal movement input action
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = Input, meta = (AllowPrivateAccess = true))
@@ -43,13 +44,17 @@ protected:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = Input, meta = (AllowPrivateAccess = true))
 	TObjectPtr<UInputAction> InteractInput;
 	
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = Input, meta = (AllowPrivateAccess = true))
+	TObjectPtr<AMTPlayerController> LocalController;
+	
+	// Movement
 protected:
 	
 	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = Movement, meta = (AllowPrivateAccess = true))
 	FVector Position;
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = Movement, meta = (AllowPrivateAccess = true))
-	float MovementMult;
+	float MovementMult = 1.0f;
 	
 public:
 	// Sets default values for this actor's properties
@@ -57,7 +62,9 @@ public:
 	
 	// Setup the enhanced input system
 	void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent);
-
+	
+	
+	UInputMappingContext* GetMappingContext() {return DefaultPlayerMapping;}
 protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
