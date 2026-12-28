@@ -5,23 +5,21 @@
 #include "MTPlayer.h"
 #include "EnhancedInputSubsystems.h"
 
-bool AMTPlayerController::AttachPlayer(AMTPlayer* Player)
-{
-	LocalPlayer = Player;
-	
-	return LocalPlayer != nullptr ? true : false;
-}
+#include "Logging/StructuredLog.h"
+
+DEFINE_LOG_CATEGORY(LogMTPlayerController);
 
 void AMTPlayerController::SetupInputComponent()
 {
 	Super::SetupInputComponent();
 	
-	if (LocalPlayer != nullptr && IsLocalPlayerController())
+	if (IsLocalPlayerController())
 	{
 		// Add Input Mapping Context
 		if (UEnhancedInputLocalPlayerSubsystem* Subsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(GetLocalPlayer()))
 		{
-			Subsystem->AddMappingContext(LocalPlayer->GetMappingContext(), 0);
+			Subsystem->AddMappingContext(DefaultPlayerMapping, 0);
+			UE_LOGFMT(LogMTPlayerController, Display, "Mapping Context Added");
 		}
 	}
 }

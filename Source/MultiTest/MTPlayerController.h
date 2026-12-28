@@ -6,6 +6,8 @@
 #include "GameFramework/PlayerController.h"
 #include "MTPlayerController.generated.h"
 
+DECLARE_LOG_CATEGORY_EXTERN(LogMTPlayerController, Log, All);
+
 class AMTPlayer;
 class UInputMappingContext;
 /**
@@ -19,15 +21,14 @@ class MULTITEST_API AMTPlayerController : public APlayerController
 	// Inputs
 protected:
 	// Default input mapping context
-	UPROPERTY(BlueprintReadWrite, Category = Input, meta = (AllowPrivateAccess = true))
-	TSoftObjectPtr<UInputMappingContext> DefaultPlayerMapping;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = Input, meta = (AllowPrivateAccess = true))
+	TObjectPtr<UInputMappingContext> DefaultPlayerMapping;
 	
 	// Player
 	UPROPERTY(BlueprintReadWrite, meta = (AllowPrivateAccess = true))
 	TObjectPtr<AMTPlayer> LocalPlayer;
 	
 public:
-	bool AttachPlayer(AMTPlayer* Player);
 	
 	void SetupInputComponent() override;
 };

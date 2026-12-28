@@ -3,8 +3,10 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "GameFramework/Actor.h"
+#include "GameFramework/Pawn.h"
 #include "MTPlayer.generated.h"
+
+DECLARE_LOG_CATEGORY_EXTERN(LogMTPlayer, Log, All);
 
 class AMTPlayerController;
 struct FInputActionValue;
@@ -16,7 +18,7 @@ class UInputMappingContext;
 class UInputAction;
 
 UCLASS()
-class MULTITEST_API AMTPlayer : public AActor
+class MULTITEST_API AMTPlayer : public APawn
 {
 	GENERATED_BODY()
 // Components

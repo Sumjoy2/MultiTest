@@ -11,6 +11,9 @@
 #include "EnhancedInputComponent.h"
 #include "MTPlayerController.h"
 
+#include "Logging/StructuredLog.h"
+
+DEFINE_LOG_CATEGORY(LogMTPlayer);
 
 // Sets default values
 AMTPlayer::AMTPlayer()
@@ -42,13 +45,6 @@ void AMTPlayer::BeginPlay()
 	Super::BeginPlay();
 	
 	Position = GetActorLocation();
-	// TODO: make this able to support split screen
-	LocalController = Cast<AMTPlayerController>(GetWorld()->GetFirstLocalPlayerFromController());
-	
-	if (LocalController != nullptr)
-	{
-		LocalController->AttachPlayer(this);
-	}
 }
 
 void AMTPlayer::Move(const FInputActionValue& Value)
@@ -58,6 +54,7 @@ void AMTPlayer::Move(const FInputActionValue& Value)
 	FVector NewPos = Position + (MoveAmt * MovementMult) * GetWorld()->GetDeltaSeconds();
 	SetActorLocation(NewPos);
 	Position = NewPos;
+	UE_LOGFMT(LogMTPlayer, Warning, "Player 1 position: {position}", Position.ToString());
 }
 
 // Called every frame
